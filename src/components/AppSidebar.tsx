@@ -54,8 +54,8 @@ export function AppSidebar() {
   };
 
   return (
-    <Sidebar className={collapsed ? "w-16" : "w-72"} collapsible="icon">
-      <SidebarContent className="bg-sidebar-background border-r border-sidebar-border">
+    <Sidebar className={collapsed ? "w-16" : "w-80"} collapsible="icon">
+      <SidebarContent className="ai-sidebar">
         {/* Profile Section */}
         {!collapsed && (
           <div className="p-6 border-b border-sidebar-border">
