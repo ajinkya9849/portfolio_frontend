@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Bot } from "lucide-react";
 import heroImage from "@/assets/hero-tech-bg.jpg";
 
 const Hero = () => {
@@ -8,7 +8,7 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center tech-bg">
+    <section id="hero" className="relative min-h-screen flex items-center justify-center neural-bg">
       <div 
         className="absolute inset-0 opacity-20"
         style={{
@@ -20,7 +20,12 @@ const Hero = () => {
       />
       
       <div className="container mx-auto px-6 text-center relative z-10">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-5xl mx-auto">
+          <div className="flex items-center justify-center mb-6">
+            <Bot className="w-16 h-16 text-primary mr-4 animate-pulse" />
+            <div className="text-6xl">🤖</div>
+          </div>
+          
           <h1 className="text-6xl md:text-8xl font-bold mb-6 fade-in-up">
             Hi, I'm{" "}
             <span className="gradient-text">
@@ -28,8 +33,13 @@ const Hero = () => {
             </span>
           </h1>
           
-          <p className="text-xl md:text-2xl text-muted-foreground mb-8 fade-in-up stagger-1 leading-relaxed">
-            Python, FastAPI, Django, AI, Data Analysis, Frontend (HTML, CSS, JS, Angular), MySQL, Power BI Developer
+          <p className="text-xl md:text-2xl text-muted-foreground mb-4 fade-in-up stagger-1 leading-relaxed">
+            <span className="text-primary font-semibold">AI Engineer</span> • <span className="text-secondary font-semibold">Agentic Systems Developer</span> • <span className="text-accent font-semibold">Full-Stack AI Solutions</span>
+          </p>
+          
+          <p className="text-lg md:text-xl text-muted-foreground mb-8 fade-in-up stagger-1 leading-relaxed max-w-4xl mx-auto">
+            Specializing in <span className="text-primary">Autonomous AI Agents</span>, <span className="text-secondary">Multi-Agent Systems</span>, 
+            <span className="text-accent"> LLM Integration</span>, and <span className="text-primary">Intelligent Automation</span> with Python, FastAPI, and cutting-edge AI frameworks
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center fade-in-up stagger-2">

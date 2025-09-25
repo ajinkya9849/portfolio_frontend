@@ -8,51 +8,62 @@
 
 @layer base {
   :root {
-    /* Tech Portfolio Color Palette */
-    --background: 224 71% 4%;
-    --foreground: 213 31% 91%;
+    /* AI/Agentic Theme Color Palette */
+    --background: 210 40% 2%;
+    --foreground: 180 100% 90%;
 
-    --card: 224 71% 6%;
-    --card-foreground: 213 31% 91%;
+    --card: 215 28% 4%;
+    --card-foreground: 180 100% 90%;
 
-    --popover: 224 71% 6%;
-    --popover-foreground: 213 31% 91%;
+    --popover: 215 28% 4%;
+    --popover-foreground: 180 100% 90%;
 
-    --primary: 217 91% 60%;
-    --primary-foreground: 224 71% 4%;
+    --primary: 180 100% 50%;
+    --primary-foreground: 210 40% 2%;
 
-    --secondary: 262 83% 58%;
-    --secondary-foreground: 213 31% 91%;
+    --secondary: 280 100% 60%;
+    --secondary-foreground: 180 100% 90%;
 
-    --accent: 188 94% 43%;
-    --accent-foreground: 224 71% 4%;
+    --accent: 45 100% 55%;
+    --accent-foreground: 210 40% 2%;
 
-    --muted: 215 28% 17%;
-    --muted-foreground: 217 11% 65%;
+    --muted: 215 25% 8%;
+    --muted-foreground: 180 20% 70%;
 
     --destructive: 0 63% 31%;
-    --destructive-foreground: 213 31% 91%;
+    --destructive-foreground: 180 100% 90%;
 
-    --border: 215 28% 17%;
-    --input: 215 28% 17%;
-    --ring: 217 91% 60%;
+    --border: 215 25% 12%;
+    --input: 215 25% 12%;
+    --ring: 180 100% 50%;
 
     --radius: 0.75rem;
 
-    /* Custom Design Tokens */
-    --tech-gradient: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(262 83% 58%) 100%);
-    --hero-gradient: linear-gradient(135deg, hsl(224 71% 4%) 0%, hsl(215 28% 17%) 50%, hsl(224 71% 4%) 100%);
-    --card-gradient: linear-gradient(145deg, hsl(224 71% 6%) 0%, hsl(215 28% 17%) 100%);
-    --accent-gradient: linear-gradient(90deg, hsl(188 94% 43%) 0%, hsl(217 91% 60%) 100%);
+    /* AI/Agentic Design Tokens */
+    --ai-gradient: linear-gradient(135deg, hsl(180 100% 50%) 0%, hsl(280 100% 60%) 50%, hsl(45 100% 55%) 100%);
+    --neural-gradient: linear-gradient(45deg, hsl(210 40% 2%) 0%, hsl(215 28% 8%) 50%, hsl(180 100% 10%) 100%);
+    --cyber-gradient: linear-gradient(90deg, hsl(180 100% 50% / 0.1) 0%, hsl(280 100% 60% / 0.1) 100%);
+    --robot-glow: 0 0 30px hsl(180 100% 50% / 0.3), 0 0 60px hsl(180 100% 50% / 0.1);
+
     
-    /* Shadows */
-    --shadow-tech: 0 25px 50px -12px hsl(217 91% 60% / 0.25);
-    --shadow-glow: 0 0 40px hsl(217 91% 60% / 0.3);
-    --shadow-card: 0 10px 25px -3px hsl(224 71% 4% / 0.5);
+    /* Shadows & Effects */
+    --shadow-neural: 0 25px 50px -12px hsl(180 100% 50% / 0.25);
+    --shadow-ai-glow: var(--robot-glow);
+    --shadow-card: 0 10px 25px -3px hsl(210 40% 2% / 0.8);
     
     /* Animations */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-neural: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    /* Sidebar tokens */
+    --sidebar-background: 215 28% 3%;
+    --sidebar-foreground: 180 100% 90%;
+    --sidebar-primary: 180 100% 50%;
+    --sidebar-primary-foreground: 210 40% 2%;
+    --sidebar-accent: 215 25% 8%;
+    --sidebar-accent-foreground: 180 100% 90%;
+    --sidebar-border: 215 25% 12%;
+    --sidebar-ring: 180 100% 50%;
 
     --sidebar-background: 0 0% 98%;
 
@@ -121,14 +132,14 @@
 }
 
 @layer components {
-  /* Tech-themed animated background */
-  .tech-bg {
-    background: var(--hero-gradient);
+  /* AI/Neural network animated background */
+  .neural-bg {
+    background: var(--neural-gradient);
     position: relative;
     overflow: hidden;
   }
   
-  .tech-bg::before {
+  .neural-bg::before {
     content: '';
     position: absolute;
     top: 0;
@@ -136,41 +147,42 @@
     right: 0;
     bottom: 0;
     background-image: 
-      radial-gradient(circle at 25% 25%, hsl(217 91% 60% / 0.1) 0%, transparent 50%),
-      radial-gradient(circle at 75% 75%, hsl(262 83% 58% / 0.1) 0%, transparent 50%);
-    animation: float 20s ease-in-out infinite;
+      radial-gradient(circle at 20% 20%, hsl(180 100% 50% / 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, hsl(280 100% 60% / 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 50% 10%, hsl(45 100% 55% / 0.1) 0%, transparent 40%);
+    animation: neuralPulse 15s ease-in-out infinite;
   }
   
-  /* Glowing card effect */
+  /* AI Glowing card effect */
   .glow-card {
-    background: var(--card-gradient);
+    background: var(--neural-gradient);
     border: 1px solid hsl(var(--border));
     box-shadow: var(--shadow-card);
     transition: var(--transition-smooth);
   }
   
   .glow-card:hover {
-    box-shadow: var(--shadow-glow);
+    box-shadow: var(--shadow-ai-glow);
     transform: translateY(-4px);
   }
   
-  /* Gradient text */
+  /* AI Gradient text */
   .gradient-text {
-    background: var(--tech-gradient);
+    background: var(--ai-gradient);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
   
-  /* Skill badge */
+  /* AI Skill badge */
   .skill-badge {
-    background: var(--card-gradient);
+    background: var(--neural-gradient);
     border: 1px solid hsl(var(--border));
     transition: var(--transition-smooth);
   }
   
   .skill-badge:hover {
-    background: var(--accent-gradient);
+    background: var(--ai-gradient);
     color: hsl(var(--accent-foreground));
     transform: scale(1.05);
   }
@@ -188,10 +200,10 @@
   .stagger-4 { animation-delay: 0.4s; }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  33% { transform: translateY(-20px) rotate(1deg); }
-  66% { transform: translateY(-10px) rotate(-1deg); }
+@keyframes neuralPulse {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  33% { transform: translateY(-15px) rotate(1deg); opacity: 0.8; }
+  66% { transform: translateY(-8px) rotate(-1deg); opacity: 0.9; }
 }
 
 @keyframes fadeInUp {
@@ -201,7 +213,7 @@
   }
 }
 
-@keyframes glow {
-  0%, 100% { box-shadow: var(--shadow-tech); }
-  50% { box-shadow: var(--shadow-glow); }
+@keyframes aiGlow {
+  0%, 100% { box-shadow: var(--shadow-neural); }
+  50% { box-shadow: var(--shadow-ai-glow); }
 }
