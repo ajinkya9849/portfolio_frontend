@@ -1,50 +1,22 @@
 import { Award, Users, Code, Zap, Target, TrendingUp } from "lucide-react";
+import { useEffect, useState } from "react";
+import { apiGet } from "@/lib/api";
+
+type ApiAchievement = { title: string; year: number };
 
 const AchievementsSection = () => {
-  const achievements = [
-    {
-      icon: Award,
-      title: "AI Innovation Award",
-      description: "Recognized for developing breakthrough agentic AI systems that automate complex business processes",
-      year: "2024",
-      category: "Innovation"
-    },
-    {
-      icon: Users,
-      title: "Team Leadership Excellence",
-      description: "Successfully led cross-functional teams of 15+ developers on AI-driven enterprise solutions",
-      year: "2023-2024",
-      category: "Leadership"
-    },
-    {
-      icon: Code,
-      title: "Open Source Contributor",
-      description: "Contributed to 25+ open source AI projects, including FastAPI extensions and LLM tools",
-      year: "2022-2024",
-      category: "Community"
-    },
-    {
-      icon: Zap,
-      title: "Performance Optimization",
-      description: "Achieved 300% performance improvement in AI model inference through advanced optimization techniques",
-      year: "2023",
-      category: "Technical"
-    },
-    {
-      icon: Target,
-      title: "Client Success Rate",
-      description: "Maintained 98% client satisfaction rate across 50+ AI automation projects",
-      year: "2023-2024",
-      category: "Business"
-    },
-    {
-      icon: TrendingUp,
-      title: "Revenue Growth Impact",
-      description: "AI solutions delivered $2M+ in cost savings and revenue growth for enterprise clients",
-      year: "2024",
-      category: "Impact"
-    }
-  ];
+  const [achievements, setAchievements] = useState<ApiAchievement[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    apiGet<ApiAchievement[]>("/api/achievements")
+      .then((data) => { if (mounted) setAchievements(data); })
+      .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)))
+      .finally(() => setLoading(false));
+    return () => { mounted = false; };
+  }, []);
 
   const stats = [
     { label: "AI Projects Deployed", value: "50+", icon: "🚀" },
@@ -79,35 +51,36 @@ const AchievementsSection = () => {
             ))}
           </div>
 
-          {/* Achievements Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {achievements.map((achievement, index) => (
-              <div 
-                key={achievement.title}
-                className={`glow-card rounded-xl p-6 fade-in-up stagger-${(index % 3) + 1}`}
-              >
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <achievement.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-medium text-secondary bg-secondary/10 px-2 py-1 rounded">
-                        {achievement.category}
-                      </span>
-                      <span className="text-xs text-muted-foreground">{achievement.year}</span>
+          {/* Achievements Grid (from API) */}
+          {loading && <div className="text-center text-muted-foreground">Loading achievements...</div>}
+          {error && <div className="text-center text-destructive">{error}</div>}
+          {!loading && !error && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {achievements.map((achievement, index) => (
+                <div 
+                  key={`${achievement.title}-${achievement.year}`}
+                  className={`glow-card rounded-xl p-6 fade-in-up stagger-${(index % 3) + 1}`}
+                >
+                  <div className="flex items-start gap-4 mb-4">
+                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <Award className="w-6 h-6 text-primary" />
                     </div>
-                    <h3 className="text-lg font-semibold text-primary mb-2">
-                      {achievement.title}
-                    </h3>
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-xs font-medium text-secondary bg-secondary/10 px-2 py-1 rounded">
+                          Achievement
+                        </span>
+                        <span className="text-xs text-muted-foreground">{achievement.year}</span>
+                      </div>
+                      <h3 className="text-lg font-semibold text-primary mb-2">
+                        {achievement.title}
+                      </h3>
+                    </div>
                   </div>
                 </div>
-                <p className="text-muted-foreground leading-relaxed">
-                  {achievement.description}
-                </p>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
 
           {/* Call to Action */}
           <div className="mt-16 text-center">

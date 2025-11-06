@@ -1,10 +1,35 @@
 import profilePhoto from "@/assets/profile-photo.jpg";
+import { useEffect, useState } from "react";
+import { apiGet } from "@/lib/api";
+
+type ApiAbout = {
+  name: string;
+  bio: string;
+  image?: string;
+};
 
 const About = () => {
+  const [about, setAbout] = useState<ApiAbout | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    apiGet<ApiAbout>("/api/about")
+      .then((data) => {
+        if (mounted) setAbout(data);
+      })
+      .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)))
+      .finally(() => setLoading(false));
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
   const currentRole = {
-    position: "Senior AI Engineer & Agentic Systems Developer",
-    company: "TechFlow AI Solutions",
-    location: "Mumbai, India",
+    position: "AI Software Engineer",
+    company: "THE BAAP COMPANY",
+    location: "Paregaon , Sangamner",
     period: "2023 - Present"
   };
 
@@ -40,7 +65,7 @@ const About = () => {
       <div className="container mx-auto px-6">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 fade-in-up">
-            About <span className="gradient-text">Me</span>
+            About <span className="gradient-text">{about?.name ?? "Me"}</span>
           </h2>
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -76,17 +101,17 @@ const About = () => {
                   <h3 className="text-2xl font-semibold mb-4 text-primary">
                     AI Engineer & Innovation Leader
                   </h3>
-                  <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                    I'm a passionate AI engineer specializing in <span className="text-primary font-semibold">autonomous agent systems</span> and 
-                    <span className="text-secondary font-semibold"> intelligent automation</span>. With 5+ years of experience, I create 
-                    cutting-edge solutions that bridge the gap between AI research and real-world business applications.
-                  </p>
-                  
-                  <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                    My expertise spans from developing <span className="text-accent font-semibold">multi-agent architectures</span> to 
-                    building scalable AI platforms using Python, FastAPI, and modern ML frameworks. I'm particularly passionate about 
-                    creating systems that can <span className="text-primary font-semibold">think, reason, and act autonomously</span> to solve complex problems.
-                  </p>
+                  {loading && (
+                    <p className="text-lg text-muted-foreground leading-relaxed mb-6">Loading about...</p>
+                  )}
+                  {error && (
+                    <p className="text-lg text-destructive leading-relaxed mb-6">{error}</p>
+                  )}
+                  {!loading && !error && (
+                    <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+                      {about?.bio}
+                    </p>
+                  )}
                 </div>
 
                 {/* Current Contributions */}

@@ -1,49 +1,35 @@
 import { ExternalLink, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
+import { apiGet } from "@/lib/api";
+
+type ApiProject = {
+  name: string;
+  description: string;
+  tech_stack: string[];
+};
 
 const Projects = () => {
-  const projects = [
-    {
-      title: "FastAPI Team EOD Tracker with AI",
-      description: "Advanced team task tracking application with AI-powered insights and Qdrant vector database for intelligent task categorization and reporting.",
-      techStack: ["FastAPI", "Python", "AI", "Qdrant", "MySQL"],
-      image: "/api/placeholder/400/250",
-      liveUrl: "#",
-      githubUrl: "#"
-    },
-    {
-      title: "Outlook/Gmail AI Spam Detector",
-      description: "Intelligent email classification system using machine learning to identify and filter spam emails with high accuracy across multiple email platforms.",
-      techStack: ["Python", "AI/ML", "Email APIs", "Transformers"],
-      image: "/api/placeholder/400/250",
-      liveUrl: "#",
-      githubUrl: "#"
-    },
-    {
-      title: "AI Shopping Agent",
-      description: "Smart shopping assistant that helps users find products, compare prices, and make informed purchasing decisions using natural language processing.",
-      techStack: ["Python", "AI", "API Integration", "NLP"],
-      image: "/api/placeholder/400/250",
-      liveUrl: "#",
-      githubUrl: "#"
-    },
-    {
-      title: "F.R.I.D.Y Personal Assistant",
-      description: "Voice-controlled personal assistant inspired by FRIDAY, capable of handling various tasks through voice commands and providing intelligent responses.",
-      techStack: ["Python", "Voice Recognition", "AI", "Automation"],
-      image: "/api/placeholder/400/250",
-      liveUrl: "#",
-      githubUrl: "#"
-    },
-    {
-      title: "School Management System",
-      description: "Comprehensive school management platform with APIs for student enrollment, grade tracking, attendance management, and administrative tasks.",
-      techStack: ["Django", "Python", "MySQL", "REST APIs"],
-      image: "/api/placeholder/400/250",
-      liveUrl: "#",
-      githubUrl: "#"
-    }
-  ];
+  const [projects, setProjects] = useState<ApiProject[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    apiGet<ApiProject[]>("/api/projects")
+      .then((data) => {
+        if (mounted) {
+          setProjects(data);
+        }
+      })
+      .catch((e: unknown) => {
+        setError(e instanceof Error ? e.message : String(e));
+      })
+      .finally(() => setLoading(false));
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   return (
     <section id="projects" className="py-20 bg-background">
@@ -53,10 +39,13 @@ const Projects = () => {
             Featured <span className="gradient-text">Projects</span>
           </h2>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {loading && <div className="text-center text-muted-foreground">Loading projects...</div>}
+          {error && <div className="text-center text-destructive">{error}</div>}
+          {!loading && !error && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {projects.map((project, index) => (
               <div 
-                key={project.title}
+                key={project.name}
                 className={`glow-card rounded-xl overflow-hidden fade-in-up stagger-${(index % 3) + 1}`}
               >
                 <div className="h-48 bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
@@ -65,7 +54,7 @@ const Projects = () => {
                 
                 <div className="p-6">
                   <h3 className="text-xl font-semibold mb-3 text-foreground">
-                    {project.title}
+                    {project.name}
                   </h3>
                   
                   <p className="text-muted-foreground mb-4 leading-relaxed">
@@ -73,7 +62,7 @@ const Projects = () => {
                   </p>
                   
                   <div className="flex flex-wrap gap-2 mb-6">
-                    {project.techStack.map((tech) => (
+                    {project.tech_stack.map((tech) => (
                       <span
                         key={tech}
                         className="skill-badge px-2 py-1 rounded text-xs font-medium"
@@ -102,7 +91,8 @@ const Projects = () => {
                 </div>
               </div>
             ))}
-          </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

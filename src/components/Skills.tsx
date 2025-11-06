@@ -1,39 +1,25 @@
-const Skills = () => {
-  const aiSkillCategories = [
-    {
-      title: "Agentic AI Systems",
-      skills: ["Multi-Agent Frameworks", "Autonomous Agents", "Agent Orchestration", "Swarm Intelligence", "LangChain/LangGraph"]
-    },
-    {
-      title: "Machine Learning & AI",
-      skills: ["Large Language Models", "Transformers", "Computer Vision", "Natural Language Processing", "Reinforcement Learning"]
-    },
-    {
-      title: "Backend & APIs", 
-      skills: ["FastAPI", "Django", "Flask", "Microservices", "GraphQL", "REST APIs"]
-    },
-    {
-      title: "AI Infrastructure",
-      skills: ["Vector Databases", "Qdrant", "Pinecone", "Model Deployment", "MLOps", "Kubernetes"]
-    },
-    {
-      title: "Data & Analytics",
-      skills: ["PyTorch", "TensorFlow", "Pandas", "NumPy", "Power BI", "Advanced Analytics"]
-    },
-    {
-      title: "Frontend & Integration",
-      skills: ["React", "Angular", "JavaScript", "TypeScript", "API Integration", "Real-time Systems"]
-    }
-  ];
+import { useEffect, useState } from "react";
+import { apiGet } from "@/lib/api";
 
-  const coreExpertise = [
-    { name: "Python", level: 95, icon: "🐍" },
-    { name: "AI/ML", level: 92, icon: "🤖" },
-    { name: "FastAPI", level: 90, icon: "⚡" },
-    { name: "Agent Systems", level: 88, icon: "🧠" },
-    { name: "Vector DBs", level: 85, icon: "🔄" },
-    { name: "LLM Integration", level: 90, icon: "💬" }
-  ];
+type ApiSkillCategory = { category: string; skills: string[] };
+
+const Skills = () => {
+  const [categories, setCategories] = useState<ApiSkillCategory[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    apiGet<ApiSkillCategory[]>("/api/skills")
+      .then((data) => {
+        if (mounted) setCategories(data);
+      })
+      .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)))
+      .finally(() => setLoading(false));
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   return (
     <section id="skills" className="py-20 bg-muted/20">
@@ -47,44 +33,19 @@ const Skills = () => {
             Specialized in cutting-edge AI technologies, autonomous systems, and scalable solutions
           </p>
 
-          {/* Core Expertise Bars */}
-          <div className="mb-16">
-            <h3 className="text-2xl font-semibold text-center mb-8 text-primary fade-in-up stagger-2">
-              Core Technical Expertise
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {coreExpertise.map((skill, index) => (
-                <div 
-                  key={skill.name}
-                  className={`glow-card rounded-xl p-6 fade-in-up stagger-${(index % 4) + 3}`}
-                >
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-3">
-                      <span className="text-2xl">{skill.icon}</span>
-                      <span className="font-semibold text-foreground">{skill.name}</span>
-                    </div>
-                    <span className="text-primary font-bold">{skill.level}%</span>
-                  </div>
-                  <div className="w-full bg-muted rounded-full h-2">
-                    <div 
-                      className="bg-gradient-to-r from-primary to-secondary h-2 rounded-full transition-all duration-1000 ease-out"
-                      style={{ width: `${skill.level}%` }}
-                    ></div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          {loading && <div className="text-center text-muted-foreground mb-8">Loading skills...</div>}
+          {error && <div className="text-center text-destructive mb-8">{error}</div>}
           
-          {/* Skill Categories */}
+          {/* Skill Categories (from API) */}
+          {!loading && !error && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {aiSkillCategories.map((category, categoryIndex) => (
+            {categories.map((category, categoryIndex) => (
               <div 
-                key={category.title}
+                key={category.category}
                 className={`glow-card rounded-xl p-6 fade-in-up stagger-${(categoryIndex % 4) + 1}`}
               >
                 <h3 className="text-xl font-semibold mb-4 text-primary">
-                  {category.title}
+                  {category.category}
                 </h3>
                 
                 <div className="flex flex-wrap gap-2">
@@ -101,6 +62,7 @@ const Skills = () => {
               </div>
             ))}
           </div>
+          )}
 
           {/* Specializations */}
           <div className="mt-16 text-center">
